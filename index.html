@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gotas de Mar - Solución Oftálmica Natural</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --color-sea: #000000;
+            --color-ink: #111827;
+            --color-paper: #ffffff;
+            --color-accent: #4b5563;
+        }
+
+        body {
+            background-color: var(--color-paper);
+            color: var(--color-ink);
+            font-family: 'Quicksand', sans-serif;
+            background-image: radial-gradient(#d1d5db 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        h1, h2, h3, .font-hand {
+            font-family: 'Patrick Hand', cursive;
+            letter-spacing: 0.05em;
+        }
+
+        /* Estilos de bordes tipo boceto (hand-drawn) */
+        .sketch-box {
+            background-color: white;
+            border: 3px solid var(--color-ink);
+            border-radius: 2% 95% 3% 95% / 95% 4% 92% 5%;
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .sketch-box:hover {
+            transform: translateY(-5px) rotate(1deg);
+            box-shadow: 8px 8px 0px rgba(0,0,0,0.15);
+        }
+
+        .sketch-button {
+            display: inline-block;
+            background-color: var(--color-sea);
+            color: white;
+            font-family: 'Patrick Hand', cursive;
+            font-size: 1.25rem;
+            padding: 0.75rem 1.5rem;
+            border: 2px solid var(--color-ink);
+            border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+            box-shadow: 3px 3px 0px var(--color-ink);
+            transition: all 0.2s ease;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .sketch-button:hover {
+            transform: scale(1.05) rotate(-2deg);
+            box-shadow: 5px 5px 0px var(--color-ink);
+        }
+
+        .sketch-button-alt {
+            background-color: white;
+            color: var(--color-ink);
+            border: 2px solid var(--color-ink);
+        }
+
+        .sketch-circle {
+            border: 3px solid var(--color-ink);
+            border-radius: 45% 55% 40% 60% / 55% 45% 60% 40%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Línea de tiempo dibujada para los pasos */
+        .step-path::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 2rem;
+            width: 2px;
+            background-color: var(--color-ink);
+            border-radius: 50%;
+            border: 1px dashed var(--color-ink);
+            z-index: 0;
+        }
+
+        @media (max-width: 768px) {
+            .step-path::before {
+                left: 1.5rem;
+            }
+        }
+
+        /* Decoraciones de líneas en SVG */
+        .squiggle-line {
+            width: 100%;
+            height: 20px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 10 Q 12.5 0, 25 10 T 50 10 T 75 10 T 100 10' fill='none' stroke='%231e293b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+            background-repeat: repeat-x;
+            background-size: 50px 100%;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen relative overflow-x-hidden">
+
+    <!-- Cabecera -->
+    <header class="max-w-5xl mx-auto pt-16 pb-12 px-6 text-center">
+        <h1 class="text-6xl md:text-7xl font-bold text-black mb-6 relative inline-block">
+            Gotas de Mar
+            <svg class="absolute -bottom-4 left-0 w-full h-4 text-gray-400" viewBox="0 0 100 20" preserveAspectRatio="none">
+                <path d="M0 10 Q 25 20 50 10 T 100 10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+        </h1>
+        <p class="text-2xl font-hand text-gray-600 mt-4">Solución Oftálmica 100% Natural</p>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-6 pb-24 space-y-24">
+
+        <!-- Sección 1: El Problema vs La Solución -->
+        <section class="grid md:grid-cols-2 gap-8 items-stretch">
+            <div class="sketch-box p-8 bg-white border-gray-300">
+                <h2 class="text-3xl text-black mb-4 flex items-center gap-2">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                    El Problema Convencional
+                </h2>
+                <p class="text-lg leading-relaxed text-gray-800">
+                    La gran mayoría de lubricantes oculares y lágrimas artificiales comerciales contienen conservantes, estabilizantes y sustancias químicas. 
+                </p>
+                <p class="text-lg leading-relaxed mt-4 text-gray-800">
+                    Con un uso frecuente, estos componentes pueden causar irritación y dañar la superficie ocular a largo plazo. Solo brindan un alivio momentáneo sin abordar el origen real de la molestia.
+                </p>
+            </div>
+
+            <div class="sketch-box p-8 bg-gray-50 border-gray-800">
+                <h2 class="text-3xl text-black mb-4 flex items-center gap-2">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    Nuestra Alternativa Natural
+                </h2>
+                <p class="text-lg leading-relaxed text-gray-800">
+                    Hemos formulado una solución diseñada para cuidar tus ojos de manera completamente natural. 
+                </p>
+                <p class="text-lg leading-relaxed mt-4 text-gray-800">
+                    Al utilizarla, evitas la exposición constante a químicos, permitiendo que tus ojos reciban un cuidado que ayuda a tratar el malestar desde su origen, no solo ocultando el síntoma.
+                </p>
+            </div>
+        </section>
+
+        <!-- Divisor decorativo -->
+        <div class="squiggle-line"></div>
+
+        <!-- Sección 2: Composición -->
+        <section class="text-center">
+            <h2 class="text-4xl text-black mb-8 inline-block relative">
+                ¿Qué hay en el frasco?
+            </h2>
+            <p class="text-xl mb-12 max-w-2xl mx-auto font-hand text-gray-600">
+                Una fórmula pura y controlada, presentada en un envase de 25 ml. Combinamos dos ingredientes de la más alta calidad:
+            </p>
+
+            <div class="flex flex-col md:flex-row justify-center items-center gap-12">
+                <!-- Ingrediente 1 -->
+                <div class="flex flex-col items-center max-w-xs">
+                    <div class="sketch-circle w-40 h-40 bg-white text-black mb-6 hover:scale-105 transition-transform">
+                        <div class="text-center">
+                            <span class="font-hand text-5xl font-bold block">98.3%</span>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-black mb-2">Agua de Mar Profundo</h3>
+                    <p class="text-gray-700">Extraída a 150 metros de profundidad. Es microfiltrada en frío y cuenta con certificación de calidad.</p>
+                </div>
+
+                <div class="hidden md:block text-4xl font-hand text-gray-400">+</div>
+
+                <!-- Ingrediente 2 -->
+                <div class="flex flex-col items-center max-w-xs">
+                    <div class="sketch-circle w-40 h-40 bg-gray-100 text-black mb-6 hover:scale-105 transition-transform border-dashed">
+                        <div class="text-center">
+                            <span class="font-hand text-5xl font-bold block">1.7%</span>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-black mb-2">DMSO</h3>
+                    <p class="text-gray-700">En grado certificado al 70%. Presente en un porcentaje cuidadoso y exacto para la eficacia de la fórmula final.</p>
+                </div>
+            </div>
+
+            <div class="mt-12 flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="https://drive.google.com/file/d/1KgMBIo7v2BpQMOhmlNwcBLoz_0iOg20l/view" target="_blank" class="sketch-button sketch-button-alt text-lg">
+                    📄 Ver Certificado de Agua de Mar
+                </a>
+                <a href="https://drive.google.com/file/d/1v1emd84JMOU-3QxdGJ_fd0tSKtj9gROq/view" target="_blank" class="sketch-button sketch-button-alt text-lg">
+                    📄 Ver Certificado de DMSO
+                </a>
+            </div>
+        </section>
+
+        <!-- Sección 3: Beneficios -->
+        <section>
+            <h2 class="text-4xl text-center text-black mb-12">Beneficios para tu Salud</h2>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Beneficio 1 -->
+                <div class="sketch-box p-6 border-gray-400 bg-white">
+                    <div class="flex items-start gap-4">
+                        <div class="text-4xl grayscale">💧</div>
+                        <div>
+                            <h3 class="text-2xl text-black mb-2">Síndrome de Ojo Seco</h3>
+                            <p class="text-gray-700">Lubrica de forma natural y ayuda a recuperar el equilibrio correcto de humedad ocular. Lo más importante: no crea dependencia, a diferencia de muchas lágrimas artificiales.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Beneficio 2 -->
+                <div class="sketch-box p-6 border-gray-600 bg-gray-50">
+                    <div class="flex items-start gap-4">
+                        <div class="text-4xl grayscale">🛡️</div>
+                        <div>
+                            <h3 class="text-2xl text-black mb-2">Problemas Oculares Frecuentes</h3>
+                            <p class="text-gray-700">Actúa como coadyuvante en el manejo de orzuelos (internos y externos), conjuntivitis, glaucoma, síndrome de Sjögren, carnosidades y degeneración macular. Ayuda a disminuir la inflamación y el riesgo de infecciones.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Beneficio 3 -->
+                <div class="sketch-box p-6 border-gray-800 bg-white">
+                    <div class="flex items-start gap-4">
+                        <div class="text-4xl grayscale">👁️</div>
+                        <div>
+                            <h3 class="text-2xl text-black mb-2">Protección de Vasos y Retina</h3>
+                            <p class="text-gray-700">Gracias a sus minerales y propiedades naturales, refuerza los vasos sanguíneos del ojo, protege la retina y colabora activamente en prevenir la aparición de cataratas.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Beneficio 4 -->
+                <div class="sketch-box p-6 border-black bg-gray-100">
+                    <div class="flex items-start gap-4">
+                        <div class="text-4xl grayscale">👂</div>
+                        <div>
+                            <h3 class="text-2xl text-black mb-2">Uso Complementario en el Oído</h3>
+                            <p class="text-gray-700">Su noble fórmula permite utilizarlo como apoyo natural en tratamientos del conducto auditivo medio (otitis). Ayuda a aliviar infecciones e inflamaciones con excelentes resultados documentados.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Divisor decorativo -->
+        <div class="squiggle-line"></div>
+
+        <!-- Sección 4: Testimonios -->
+        <section class="bg-white p-8 sketch-box border-dashed border-gray-400">
+            <h2 class="text-4xl text-center text-black mb-4">Historias Reales</h2>
+            <p class="text-center text-gray-700 mb-10 max-w-2xl mx-auto">
+                Personas reales que han experimentado mejoras en su visión, alivio de molestias oculares y apoyo efectivo en problemas de oído utilizando nuestra solución natural.
+            </p>
+
+            <div class="space-y-4 max-w-3xl mx-auto">
+                <p class="font-hand text-2xl text-black border-b-2 border-dashed border-gray-300 pb-2">Experiencias Oculares:</p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="https://www.youtube.com/shorts/Leb0O1obV80" target="_blank" class="sketch-button sketch-button-alt text-sm flex items-center gap-2">
+                        <span class="grayscale">▶️</span> Testimonio del Sr. Pedro (Barranquilla)
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=Ecvw-T0yHRI" target="_blank" class="sketch-button sketch-button-alt text-sm flex items-center gap-2">
+                        <span class="grayscale">▶️</span> Testimonio de Jairo (Barranquilla)
+                    </a>
+                    <a href="https://odysee.com/@TestimoniosClientes:4/Rafa:0" target="_blank" class="sketch-button sketch-button-alt text-sm flex items-center gap-2">
+                        <span class="grayscale">🎧</span> Audio de Rafael
+                    </a>
+                </div>
+
+                <p class="font-hand text-2xl text-black border-b-2 border-dashed border-gray-300 pb-2 mt-8">Uso en el Conducto Auditivo:</p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="https://odysee.com/@TestimoniosClientes:4/noelistestimonio:3" target="_blank" class="sketch-button sketch-button-alt text-sm flex items-center gap-2">
+                        <span class="grayscale">🎧</span> Audio de Noelis
+                    </a>
+                    <a href="https://odysee.com/@TestimoniosClientes:4/adelatestimonio:b" target="_blank" class="sketch-button sketch-button-alt text-sm flex items-center gap-2">
+                        <span class="grayscale">🎧</span> Audio de Adela
+                    </a>
+                    <a href="https://odysee.com/@TestimoniosClientes:4/silvia-wp:5" target="_blank" class="sketch-button sketch-button-alt text-sm flex items-center gap-2">
+                        <span class="grayscale">🎧</span> Audio de Silvia
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 5: Instrucciones de Uso -->
+        <section class="max-w-2xl mx-auto bg-white p-8 sketch-box">
+            <h2 class="text-4xl text-center text-black mb-8">¿Cómo aplicar las gotas correctamente?</h2>
+            <p class="text-center text-gray-700 mb-10 text-lg">Para maximizar los beneficios y mantener una higiene óptima, sigue este sencillo proceso:</p>
+
+            <div class="relative step-path pl-4 md:pl-0">
+                
+                <div class="relative z-10 flex items-start gap-6 mb-8">
+                    <div class="sketch-circle w-12 h-12 bg-white shrink-0 text-xl font-hand">1</div>
+                    <div class="pt-2">
+                        <p class="text-xl font-semibold text-black">Lava tus manos</p>
+                        <p class="text-gray-700">Utiliza agua y jabón para una limpieza profunda antes de manipular el producto.</p>
+                    </div>
+                </div>
+
+                <div class="relative z-10 flex items-start gap-6 mb-8">
+                    <div class="sketch-circle w-12 h-12 bg-gray-50 shrink-0 text-xl font-hand">2</div>
+                    <div class="pt-2">
+                        <p class="text-xl font-semibold text-black">Prepara tu rostro</p>
+                        <p class="text-gray-700">Lava tu cara con agua fresca y sécala suavemente utilizando una toalla completamente limpia.</p>
+                    </div>
+                </div>
+
+                <div class="relative z-10 flex items-start gap-6 mb-8">
+                    <div class="sketch-circle w-12 h-12 bg-white shrink-0 text-xl font-hand">3</div>
+                    <div class="pt-2">
+                        <p class="text-xl font-semibold text-black">Posiciona tu cabeza</p>
+                        <p class="text-gray-700">Inclina ligeramente la cabeza hacia atrás de forma cómoda.</p>
+                    </div>
+                </div>
+
+                <div class="relative z-10 flex items-start gap-6 mb-8">
+                    <div class="sketch-circle w-12 h-12 bg-gray-100 shrink-0 text-xl font-hand border-dashed">4</div>
+                    <div class="pt-2">
+                        <p class="text-xl font-semibold text-black">Aplica la solución</p>
+                        <p class="text-gray-700">Aplica <strong class="text-black underline decoration-dashed underline-offset-4">1 gota en cada ojo</strong>. Es fundamental evitar que la punta del gotero toque el ojo o las pestañas para no contaminarlo.</p>
+                    </div>
+                </div>
+
+                <div class="relative z-10 flex items-start gap-6 mb-8">
+                    <div class="sketch-circle w-12 h-12 bg-white shrink-0 text-xl font-hand">5</div>
+                    <div class="pt-2">
+                        <p class="text-xl font-semibold text-black">Permite la distribución</p>
+                        <p class="text-gray-700">Mantén los ojos cerrados durante unos 10 segundos. Esto asegura que la solución cubra toda la superficie ocular.</p>
+                    </div>
+                </div>
+
+                <div class="relative z-10 flex items-start gap-6">
+                    <div class="sketch-circle w-12 h-12 bg-black text-white shrink-0 text-xl font-hand">6</div>
+                    <div class="pt-2">
+                        <p class="text-xl font-semibold text-black">Siente la diferencia</p>
+                        <p class="text-gray-700">Abre los ojos y disfruta de una sensación de alivio y frescor casi inmediata.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-12 text-center relative border-t-4 border-gray-800 sketch-box rounded-none">
+        <h2 class="text-3xl font-hand text-white mb-6">¿Estás listo para darle un descanso natural a tus ojos?</h2>
+        <a href="https://wa.me/573005270348" target="_blank" class="sketch-button sketch-button-alt inline-flex items-center gap-2 text-xl">
+            <span class="grayscale">📲</span> Hablemos por WhatsApp
+        </a>
+        <p class="mt-8 text-sm opacity-75 font-hand tracking-wider">
+            Gotas de Mar — Cuidado natural basado en pureza y equilibrio.
+        </p>
+    </footer>
+
+</body>
+</html>
